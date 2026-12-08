@@ -1,6 +1,6 @@
 # Step 01 Notes
 
-**Live MCP URL:** \_(deploy ke baad yahan likhna: https://learn-mcp-step-01.noush-mcp.workers.dev/mcp
+**Live MCP URL:** https://learn-mcp-step-01.noush-mcp.workers.dev/mcp
 
 ## Kya banaya (apne alfaz mein likhna)
 
