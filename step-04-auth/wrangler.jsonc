@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // One Worker per step, so earlier steps stay live while they are graded.
+  "name": "learn-mcp-step-04",
+  "main": "src/index.ts",
+  // Today's date in UTC. No nodejs_compat flag: Node.js compatibility is on by default from 2026-08-04.
+  "compatibility_date": "2026-12-08",
+  // Notes live in Workers KV. Create once with: npx wrangler kv namespace create learn-mcp-step-04-notes
+  // and paste the id below.
+  "kv_namespaces": [{ "binding": "NOTES", "id": "f2c3c8e3aedd44239614b636e6c2c1bb" }],
+  // Users, sessions, companies and OAuth clients live in D1 (SQLite). Create once with:
+  // npx wrangler d1 create learn-mcp-step-04-auth     and paste the database_id below.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "learn-mcp-step-04-auth", "database_id": "b8524bfd-d431-480a-ae9e-f35939a159bd", "migrations_dir": "migrations" }
+  ],
+  // Secrets (BETTER_AUTH_SECRET) are NOT stored here. Production: `npx wrangler secret put BETTER_AUTH_SECRET`.
+  // Local: put it in .dev.vars (see .dev.vars.example). BETTER_AUTH_URL is the public address of this Worker.
+  "vars": { "BETTER_AUTH_URL": "https://learn-mcp-step-04.noush-mcp.workers.dev" },
+  // Two copies of Zod ("zod" and "zod/v4") ended up in the bundle and crashed at startup (ZodLazy is not a constructor).
+  // This makes every import use the same copy.
+  "alias": { "zod/v4": "zod" },
+  "observability": { "enabled": true }
+}
